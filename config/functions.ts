@@ -25,7 +25,35 @@ export const get_joke = async () => {
   return res;
 };
 
+export const emotional_healing_create_plan = async ({
+  loop_analysis,
+  ...otherParams
+}: {
+  loop_analysis: any;
+  [key: string]: any;
+}) => {
+  console.log("loop_analysis", loop_analysis);
+  console.log("other parameters", otherParams);
+  
+  const res = await fetch(`/api/functions/emotional_healing`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      action: '_create_healing_plan',
+      loop_analysis,
+      ...otherParams
+    })
+  }).then((res) => res.json());
+
+  console.log("executed emotional healing create plan function", res);
+
+  return res;
+};
+
 export const functionsMap = {
   get_weather: get_weather,
   get_joke: get_joke,
+  "EmotionalHealingSystem._create_healing_plan": emotional_healing_create_plan,
 };
