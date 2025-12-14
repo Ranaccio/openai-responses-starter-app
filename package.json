@@ -22,7 +22,7 @@
     "cmdk": "^1.0.0",
     "highlight.js": "^11.11.1",
     "lucide-react": "^0.441.0",
-    "next": "^15.2.3",
+    "next": "15.2.8",
     "openai": "^4.87.3",
     "partial-json": "^0.1.7",
     "react": "^18",
